@@ -10,11 +10,15 @@ def run(data):
     complete={};excluded=[]
     for c in candidates:
         missing=[k for k in objectives if k not in c['metrics'] or c['metrics'][k] is None]
-        if missing:excluded.append({'id':c['id'],'missing_metrics':missing});continue
         row=[]
         for k,direction in objectives.items():
+            if k in missing:
+                continue
             value=c['metrics'][k];lo,hi=value if isinstance(value,list) and len(value)==2 else (value,value);number(lo,-1e12,1e12);number(hi,lo,1e12);row.append((lo,hi) if direction=='min' else (-hi,-lo))
-        complete[c['id']]=row
+        if missing:
+            excluded.append({'id':c['id'],'missing_metrics':missing})
+        else:
+            complete[c['id']]=row
     def certain(a,b):return all(x[1]<=y[0] for x,y in zip(a,b)) and any(x[1]<y[0] for x,y in zip(a,b))
     def possible(a,b):return all(x[0]<=y[1] for x,y in zip(a,b)) and any(x[0]<y[1] for x,y in zip(a,b))
     rows=[]

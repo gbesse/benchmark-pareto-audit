@@ -72,3 +72,12 @@ Pruebas de dominio, casos límite e interfaz FR/EN/ES. CI prueba Python 3.11/3.1
 ## Sources / Fuentes
 
 - https://github.com/gbesse/decision-taskfit
+
+
+## Mise à jour / Update / Actualización
+
+Les mesures présentes restent validées même lorsqu’une autre mesure manque sur le même candidat.
+
+Validate available metrics on incomplete Pareto rows. A missing metric still excludes the row from comparisons.
+
+Validar las métricas disponibles en filas incompletas. Una métrica ausente sigue excluyendo la fila de la comparación.
